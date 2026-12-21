@@ -20,7 +20,7 @@
     "sharp": "^0.34.5"
   },
   "devDependencies": {
-    "@fontsource/plus-jakarta-sans": "^5.2.8",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "satori": "^0.10.14"
   }
