@@ -43,7 +43,7 @@ and a long history of open-web community work.</p>
             </div>
             <div class="blog-row-content">
               <h2 class="blog-row-title">
-                <a href={`/blog/${post.slug}`} class="blog-row-link">{post.data.title}</a>
+                <a href={`/blog/${post.id}`} class="blog-row-link">{post.data.title}</a>
               </h2>
               {post.data.description && <p class="blog-row-desc">{post.data.description}</p>}
               {post.data.tags && post.data.tags.length > 0 && (
@@ -65,7 +65,7 @@ and a long history of open-web community work.</p>
 
         <div class="archive-list">
           {archivePosts.map((post) => (
-            <a href={`/blog/${post.slug}`} class="archive-item">
+            <a href={`/blog/${post.id}`} class="archive-item">
               <time class="archive-date">{blogDateFormatter.format(post.data.date)}</time>
               <span class="archive-title">{post.data.title}</span>
             </a>

@@ -82,7 +82,7 @@ Deployment is automatic via GitHub Actions (`.github/workflows/deploy.yml`).
 
 ## Tech stack
 
-- **Framework:** [Astro](https://astro.build) v4
+- **Framework:** [Astro](https://astro.build) v7
 - **Fonts:** system font stack (no webfont requests); Plus Jakarta Sans is used only by the OG-image generation script
 - **Feed:** RSS at `/rss.xml`
 - **Deployment:** GitHub Pages via GitHub Actions

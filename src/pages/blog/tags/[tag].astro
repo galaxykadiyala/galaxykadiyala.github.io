@@ -47,7 +47,7 @@ const blogDateFormatter = new Intl.DateTimeFormat('en-US', {
             </div>
             <div class="blog-row-content">
               <h2 class="blog-row-title">
-                <a href={`/blog/${post.slug}`} class="blog-row-link">{post.data.title}</a>
+                <a href={`/blog/${post.id}`} class="blog-row-link">{post.data.title}</a>
               </h2>
               {post.data.description && <p class="blog-row-desc">{post.data.description}</p>}
               {post.data.tags && post.data.tags.length > 0 && (

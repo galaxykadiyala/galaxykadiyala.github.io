@@ -73,7 +73,7 @@ function fmtDate(d: Date) {
             <div class="compact-item">
               <span class="compact-num">{String(i + 1).padStart(2, '0')}</span>
               <div class="compact-body">
-                <a href={`/projects/${project.slug}`} class="compact-title">{project.data.title}</a>
+                <a href={`/projects/${project.id}`} class="compact-title">{project.data.title}</a>
                 <p class="compact-desc">{project.data.summary}</p>
                 <div class="compact-links">
                   {project.data.externalUrl && (
@@ -98,7 +98,7 @@ function fmtDate(d: Date) {
         <p class="section-label">Writing</p>
         <div class="compact-list">
           {posts.map(post => (
-            <a href={`/blog/${post.slug}`} class="compact-item compact-item-link">
+            <a href={`/blog/${post.id}`} class="compact-item compact-item-link">
               <span class="compact-date">{fmtDate(post.data.date)}</span>
               <div class="compact-body">
                 <span class="compact-title">{post.data.title}</span>
