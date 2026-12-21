@@ -5,11 +5,13 @@ import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 
 const allMode = process.argv.includes('--all');
+const defaultMode = process.argv.includes('--default');
 const slugArg = process.argv[2];
 
-if (!allMode && !slugArg) {
+if (!allMode && !defaultMode && !slugArg) {
   console.error('Usage: npm run og-image -- <post-slug>');
   console.error('       npm run og-image -- --all');
+  console.error('       npm run og-image -- --default');
   process.exit(1);
 }
 
@@ -27,15 +29,15 @@ function parseTitle(content) {
   return m ? m[1] : null;
 }
 
-async function generate(file) {
-  const content = readFileSync(join(blogDir, file), 'utf8');
-  const title = parseTitle(content);
+async function generate(file, fixedTitle, fixedOut) {
+  const content = file ? readFileSync(join(blogDir, file), 'utf8') : '';
+  const title = fixedTitle ?? parseTitle(content);
   if (!title) {
     console.error(`Error: could not parse title from ${file}`);
     process.exit(1);
   }
-  const fileSlug = file.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '');
-  const outPath = join(outDir, `${fileSlug}.png`);
+  const fileSlug = file ? file.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.mdx?$/, '') : 'default';
+  const outPath = fixedOut ?? join(outDir, `${fileSlug}.png`);
 
   try {
     const svg = await satori(
@@ -98,9 +100,11 @@ async function generate(file) {
   }
 }
 
-const files = readdirSync(blogDir).filter((f) => f.endsWith('.md'));
+const files = readdirSync(blogDir).filter((f) => f.endsWith('.md') || f.endsWith('.mdx'));
 
-if (allMode) {
+if (defaultMode) {
+  await generate(null, 'Galaxy Kadiyala — TPM · AI · Systems', join(process.cwd(), 'public/og-image.png'));
+} else if (allMode) {
   for (const file of files) await generate(file);
 } else {
   const match = files.find((f) => f.includes(slugArg));

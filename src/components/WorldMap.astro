@@ -276,7 +276,7 @@ const totalRegions = 4;
 
 <style>
   .whereivebeen {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: var(--sans);
     margin: 4rem 0;
   }
 
@@ -285,7 +285,7 @@ const totalRegions = 4;
   }
 
   .whereivebeen__title {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: var(--sans);
     font-size: clamp(1.75rem, 3vw, 2.25rem);
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -294,7 +294,7 @@ const totalRegions = 4;
   }
 
   .whereivebeen__sub {
-    font-family: 'JetBrains Mono', 'Manrope', ui-monospace, monospace;
+    font-family: var(--mono);
     font-size: 0.875rem;
     color: var(--text-secondary, #666);
     margin: 0;
@@ -323,7 +323,7 @@ const totalRegions = 4;
     border: 0.5px solid var(--accent);
     border-radius: 3px;
     padding: 4px 10px;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: var(--mono);
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.04em;
@@ -339,7 +339,7 @@ const totalRegions = 4;
     padding: 2rem;
     text-align: center;
     color: var(--text-secondary, #666);
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: var(--mono);
   }
 
   .whereivebeen__footer {
@@ -347,7 +347,7 @@ const totalRegions = 4;
     justify-content: space-between;
     align-items: center;
     margin-top: 1rem;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-family: var(--mono);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -368,7 +368,7 @@ const totalRegions = 4;
 
   .whereivebeen__dot {
     margin: 0 0.4rem;
-    opacity: 0.5;
+    opacity: 0.68;
   }
 
   /* Dark mode adjustments. Handles both data-theme="dark" and a .dark class. */

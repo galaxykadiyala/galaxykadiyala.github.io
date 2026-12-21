@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://galaxykadiyala.github.io/sitemap-index.xml

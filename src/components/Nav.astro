@@ -55,7 +55,7 @@ const secondary = [
     </nav>
 
     <div class="nav-end">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
         <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="5"/>
           <line x1="12" y1="1" x2="12" y2="3"/>
@@ -72,7 +72,7 @@ const secondary = [
         </svg>
       </button>
 
-      <button class="nav-burger" aria-label="Toggle menu" id="nav-burger">
+      <button class="nav-burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu" id="nav-burger">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -96,7 +96,9 @@ const secondary = [
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('theme', theme);
+      toggle && toggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     }
+    toggle && toggle.setAttribute('aria-pressed', document.documentElement.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
 
     toggle && toggle.addEventListener('click', function() {
       var current = document.documentElement.getAttribute('data-theme');
@@ -227,7 +229,7 @@ const secondary = [
   transition: background 0.12s ease, color 0.12s ease, opacity 0.12s ease;
   color: var(--ink);
   text-decoration: none;
-  opacity: 0.5;
+  opacity: 0.68;
 }
 
 .nav-link:hover {
@@ -252,7 +254,7 @@ const secondary = [
 }
 
 .nav-link--secondary {
-  opacity: 0.38;
+  opacity: 0.68;
   font-size: 0.76rem;
 }
 
