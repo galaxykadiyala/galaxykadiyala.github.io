@@ -15,7 +15,7 @@ const { post } = Astro.props;
 const { Content } = await post.render();
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description}>
+<BaseLayout title={post.data.title} description={post.data.description} type="article" publishedTime={post.data.date} tags={post.data.tags ?? []}>
   <article class="post-article">
     <div class="container">
 
@@ -74,7 +74,7 @@ const { Content } = await post.render();
 .post-date {
   font-family: var(--mono);
   font-size: 0.8rem;
-  opacity: 0.5;
+  opacity: 0.68;
 }
 
 .post-title {

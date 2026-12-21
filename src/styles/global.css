@@ -21,8 +21,8 @@
   --ink:      #111111;
   --paper:    #f8f6f2;
   --paper-2:  #edeae4;
-  --fg-2:     #555555;
-  --fg-3:     #888888;
+  --fg-2:     #4a4741;
+  --fg-3:     #5f5a52;
   --border:   #eaeaea;
 
   --footer-bg: #111111;
@@ -48,7 +48,7 @@
   --paper:   #0f1115;
   --paper-2: #161a20;
   --fg-2:    #aaaaaa;
-  --fg-3:    #666666;
+  --fg-3:    #a8a8a8;
   --border:  #222222;
 
   --footer-bg: #0a0c10;
@@ -178,3 +178,29 @@ img { max-width: 100%; display: block; }
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: var(--paper-2); }
 ::-webkit-scrollbar-thumb { background: var(--fg-3); border-radius: 3px; }
+
+/* ── Accessibility ────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+}
+.skip-link:focus { left: 0; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

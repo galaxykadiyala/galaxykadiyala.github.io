@@ -1,6 +1,6 @@
 ---
 title: "SpendLens"
-summary: "Indian credit-card spending analyzer. Drop your bank statements in, get a local dashboard. Nothing is uploaded anywhere — all parsing and storage happen on your machine."
+summary: "Local-first Indian credit-card spending analyzer. It fetches statement emails, unlocks the PDFs locally, and builds one cross-card dashboard. Nothing is uploaded anywhere."
 year: "2025"
 status: active
 category: personal
@@ -23,9 +23,12 @@ to see one clear picture of total spend.
 
 ## The approach
 
-Built a fully local-first analyzer: drop in your bank statement PDFs or
-CSVs from any card, get one unified local dashboard. Parsing, storage, and
-analysis all run client-side.
+Built a fully local-first analyzer: it fetches credit-card statement
+emails from Gmail, unlocks the password-protected PDFs on your own machine
+(passwords are derived locally from name and date of birth, stored only in a
+local config file), parses every card into one unified dashboard, and nets
+refunds and cashback against spend. Fetching, unlocking, parsing, storage,
+and analysis all run locally.
 
 ## Decisions
 
@@ -43,6 +46,7 @@ analysis all run client-side.
 
 ![SpendLens category breakdown](/images/projects/spendlens/categories.png)
 
-A working dashboard tracking 26 months and 8 cards, with category-level
-insights (e.g. surfacing a 258% month-over-month rise in Shopping spend)
-that would take manual spreadsheet work to spot otherwise.
+A working dashboard across a dozen cards with statement reconciliation,
+EMI and due-date tracking, reward-point valuation with a best-card matrix,
+budgets, and category-level insights that would take manual spreadsheet
+work to spot otherwise.
